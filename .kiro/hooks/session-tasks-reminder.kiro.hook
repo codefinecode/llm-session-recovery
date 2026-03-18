@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Session Tasks Manager",
+  "description": "Updates CURRENT_SESSION_TASKS.md: moves completed tasks to SESSION_COMPLETED.md, follows status machine.",
+  "version": "13",
+  "when": {
+    "type": "promptSubmit"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "SESSION TASKS UPDATE — execute silently:\n\n1. FIND SESSION FILE: Read dev/temp/CURRENT_SESSION_TASKS.md. If missing or Status=COMPLETED → check if request is complex → create dev/temp/CURRENT_SESSION_TASKS.md with Status: PLANNING.\n\n2. COMPLETED TASKS: Move top-level tasks marked [x] to dev/temp/YYYY_MM_DD__SESSION_COMPLETED.md with timestamp header. Remove them from CURRENT. Keep CURRENT at 50-150 lines.\n\n3. STATUS MACHINE:\n- PLANNING → parse intent into PARSED INTENT block → set Status: IN_PROGRESS → start work (no questions)\n- IN_PROGRESS → find first [ ] task → continue work\n- BLOCKED → explain blocker → ask one question → wait\n- COMPLETED → move all tasks to SESSION_COMPLETED → ask 'Что дальше?'\n\n4. After every checkpoint (fsWrite, strReplace, compile, test) → mark [x] in CURRENT_SESSION_TASKS.md immediately."
+  }
+}

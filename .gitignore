@@ -1,0 +1,7 @@
+# Session recovery temp files
+dev/temp/*_PROMPT_HISTORY.md
+dev/temp/*_SESSION_COMPLETED.md
+dev/temp/CURRENT_SESSION_TASKS.md
+
+# Personal config (not for repo)
+.kiro/steering/OPERATOR_PROFILE.md

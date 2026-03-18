@@ -1,0 +1,13 @@
+{
+  "name": "Prompt History Logger",
+  "version": "1.0.0",
+  "description": "Logs every prompt with timestamp to YYYY_MM_DD__PROMPT_HISTORY.md via python. Reads USER_PROMPT env var set by Kiro.",
+  "when": {
+    "type": "promptSubmit"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "python dev/prompt_logger.py",
+    "timeout": 10
+  }
+}
